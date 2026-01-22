@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeni_MediCare Connect - Hospital Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .voice-wave { animation: wave 1s infinite; }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(2); }
+        }
+        .pulse-ring { animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .notification-dot::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- App Container -->
+    <div id="app">
+        <!-- Auth Pages -->
+        <div id="authSection" class="min-h-screen gradient-bg flex items-center justify-center p-4">
+            <div class="glass rounded-2xl shadow-2xl w-full max-w-md p-8">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl mx-auto flex items-center justify-center mb-4">
+                        <i class="fas fa-hospital text-white text-3xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Jeni_MediCare Connect</h1>
+                    <p class="text-gray-500">Your Health, Our Priority</p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <h2 class="text-xl font-semibold mb-6 text-gray-700">Sign In</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
+                            <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Password</label>
+                            <input type="password" id="loginPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your password">
+                        </div>
+                        <button onclick="login()" class="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                            Sign In
+                        </button>
+                    </div>
+                    <p class="text-center mt-6 text-gray-600">Don't have an account? <button onclick="showRegister()" class="text-purple-600 font-semibold hover:underline">Register</button></p>
+                    <div class="mt-4 p-3 bg-blue-50 rounded-lg text-sm">
+                        <p class="font-medium text-blue-800">Demo Accounts:</p>
+                        <p class="text-blue-600">Admin: admin@hospital.com / admin123</p>
+                        <p class="text-blue-600">Doctor: doctor@hospital.com / doctor123</p>
+                        <p class="text-blue-600">Patient: patient@test.com / patient123</p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <h2 class="text-xl font-semibold mb-6 text-gray-700">Create Account</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Full Name</label>
+                            <input type="text" id="regName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
+                            <input type="email" id="regEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Phone Number</label>
+                            <input type="tel" id="regPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Enter your phone">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Date of Birth</label>
+                            <input type="date" id="regDob" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-600 mb-1">Password</label>
+                            <input type="password" id="regPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Create a password">
+                        </div>
+                        <button onclick="register()" class="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                            Create Account
+                        </button>
+                    </div>
+                    <p class="text-center mt-6 text-gray-600">Already have an account? <button onclick="showLogin()" class="text-purple-600 font-semibold hover:underline">Sign In</button></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboardSection" class="hidden">
+            <!-- Sidebar -->
+            <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white shadow-xl z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+                <div class="p-6 border-b">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-hospital text-white"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-800">Jeni_MediCare</span>
+                    </div>
+                </div>
+                <nav class="p-4 space-y-2" id="sidebarNav">
+                    <!-- Dynamic navigation -->
+                </nav>
+                <div class="absolute bottom-0 left-0 right-0 p-4 border-t">
+                    <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg transition">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="lg:ml-64 min-h-screen">
+                <!-- Top Bar -->
+                <div class="bg-white shadow-sm sticky top-0 z-40">
+                    <div class="flex items-center justify-between px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <button onclick="toggleSidebar()" class="lg:hidden text-gray-600">
+                                <i class="fas fa-bars text-xl"></i>
+                            </button>
+                            <h2 id="pageTitle" class="text-xl font-semibold text-gray-800">Dashboard</h2>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="relative">
+                                <button onclick="showNotifications()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full relative notification-dot">
+                                    <i class="fas fa-bell text-xl"></i>
+                                    <span id="notifCount" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold" id="userAvatar">U</div>
+                                <div class="hidden sm:block">
+                                    <p class="font-medium text-gray-800" id="userName">User</p>
+                                    <p class="text-sm text-gray-500" id="userRole">Role</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-6" id="contentArea">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Call Modal -->
+        <div id="videoCallModal" class="hidden fixed inset-0 bg-black z-50">
+            <div class="h-full flex flex-col">
+                <div class="flex-1 relative bg-gray-900">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <div id="remoteAvatar" class="w-32 h-32 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-5xl font-bold">D</div>
+                            <p id="remoteName" class="text-2xl font-semibold">Doctor Name</p>
+                            <p id="callStatus" class="text-gray-400 mt-2">Connecting...</p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-4 right-4 w-40 h-32 bg-gray-800 rounded-lg overflow-hidden border-2 border-white">
+                        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-400 to-purple-500">
+                            <span id="localAvatar" class="text-white text-2xl font-bold">P</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-800 p-6 flex justify-center gap-4">
+                    <button onclick="toggleMic()" id="micBtn" class="w-14 h-14 bg-gray-600 rounded-full flex items-center justify-center text-white hover:bg-gray-500 transition">
+                        <i class="fas fa-microphone text-xl"></i>
+                    </button>
+                    <button onclick="toggleCam()" id="camBtn" class="w-14 h-14 bg-gray-600 rounded-full flex items-center justify-center text-white hover:bg-gray-500 transition">
+                        <i class="fas fa-video text-xl"></i>
+                    </button>
+                    <button onclick="endCall()" class="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700 transition">
+                        <i class="fas fa-phone-slash text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Record Modal -->
+        <div id="voiceModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl w-full max-w-md p-6 slide-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Voice Note</h3>
+                    <button onclick="closeVoiceModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="text-center py-8">
+                    <div id="recordingIndicator" class="hidden mb-6">
+                        <div class="flex justify-center gap-1 mb-4">
+                            <div class="w-2 h-8 bg-red-500 rounded voice-wave" style="animation-delay: 0s"></div>
+                            <div class="w-2 h-8 bg-red-500 rounded voice-wave" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-8 bg-red-500 rounded voice-wave" style="animation-delay: 0.2s"></div>
+                            <div class="w-2 h-8 bg-red-500 rounded voice-wave" style="animation-delay: 0.3s"></div>
+                            <div class="w-2 h-8 bg-red-500 rounded voice-wave" style="animation-delay: 0.4s"></div>
+                        </div>
+                        <p class="text-red-500 font-medium" id="recordingTime">00:00</p>
+                    </div>
+                    <div id="voicePreview" class="hidden mb-6">
+                        <audio id="audioPlayer" controls class="w-full"></audio>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button id="recordBtn" onclick="toggleRecording()" class="w-20 h-20 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center text-white shadow-lg hover:opacity-90 transition">
+                            <i class="fas fa-microphone text-3xl"></i>
+                        </button>
+                    </div>
+                    <p id="recordHint" class="text-gray-500 mt-4">Tap to start recording</p>
+                    <button id="sendVoiceBtn" onclick="sendVoiceNote()" class="hidden mt-6 px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Voice Note
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Panel -->
+        <div id="notifPanel" class="hidden fixed right-0 top-0 h-full w-80 bg-white shadow-xl z-50 slide-in">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Notifications</h3>
+                <button onclick="hideNotifications()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto h-full pb-20" id="notifList">
+                <!-- Notifications -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial Data
+        let defaultData = {
+            users: [
+                { id: 1, name: 'Admin User', email: 'admin@hospital.com', password: 'admin123', role: 'admin' },
+                { id: 2, name: 'Dr. Sarah Johnson', email: 'doctor@hospital.com', password: 'doctor123', role: 'doctor', specialty: 'Cardiology', patients: [3, 4] },
+                { id: 3, name: 'Dr. Michael Chen', email: 'michael@hospital.com', password: 'doctor123', role: 'doctor', specialty: 'Neurology', patients: [5] },
+                { id: 4, name: 'John Doe', email: 'patient@test.com', password: 'patient123', role: 'patient', dob: '1990-05-15', phone: '555-0101', doctorId: 2 },
+                { id: 5, name: 'Jane Smith', email: 'jane@test.com', password: 'patient123', role: 'patient', dob: '1985-08-22', phone: '555-0102', doctorId: 2 },
+                { id: 6, name: 'Robert Wilson', email: 'robert@test.com', password: 'patient123', role: 'patient', dob: '1978-12-10', phone: '555-0103', doctorId: 3 }
+            ],
+            medicalRecords: [
+                { id: 1, patientId: 4, doctorId: 2, date: '2024-01-15', diagnosis: 'Hypertension', notes: 'Blood pressure elevated. Prescribed medication.', vitals: { bp: '140/90', heartRate: 88, temp: 98.6 } },
+                { id: 2, patientId: 5, doctorId: 2, date: '2024-01-10', diagnosis: 'Arrhythmia', notes: 'Irregular heartbeat detected. Monitoring required.', vitals: { bp: '130/85', heartRate: 105, temp: 98.4 } },
+                { id: 3, patientId: 4, doctorId: 2, date: '2024-01-20', diagnosis: 'Follow-up', notes: 'Blood pressure improved. Continue medication.', vitals: { bp: '125/82', heartRate: 76, temp: 98.6 } }
+            ],
+            messages: [
+                { id: 1, from: 4, to: 2, text: 'Dr. Johnson, I have a question about my medication.', time: '2024-01-20 09:30', read: false },
+                { id: 2, from: 2, to: 4, text: 'Of course, what would you like to know?', time: '2024-01-20 10:15', read: true },
+                { id: 3, from: 5, to: 2, text: 'When is my next appointment?', time: '2024-01-21 14:00', read: false }
+            ],
+            voiceNotes: [
+                { id: 1, from: 2, to: 4, duration: 15, time: '2024-01-19 16:30', audioUrl: '' },
+                { id: 2, from: 4, to: 2, duration: 22, time: '2024-01-20 11:00', audioUrl: '' }
+            ],
+            notifications: [
+                { id: 1, userId: 4, message: 'New message from Dr. Johnson', time: '2024-01-20 10:15', read: false },
+                { id: 2, userId: 2, message: 'New voice note from John Doe', time: '2024-01-20 11:00', read: false },
+                { id: 3, userId: 5, message: 'Appointment reminder for tomorrow', time: '2024-01-21 09:00', read: false }
+            ]
+        };
+
+        // Initialize data
+        if (!localStorage.getItem('hospitalData')) {
+            localStorage.setItem('hospitalData', JSON.stringify(defaultData));
+        }
+
+        let data = JSON.parse(localStorage.getItem('hospitalData'));
+        let currentUser = null;
+        let currentVoiceBlob = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordingInterval = null;
+        let recordingSeconds = 0;
+        let isMicOn = true;
+        let isCamOn = true;
+
+        // Auth Functions
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = data.users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showDashboard();
+            } else {
+                alert('Invalid credentials!');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const dob = document.getElementById('regDob').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !email || !phone || !dob || !password) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            if (data.users.find(u => u.email === email)) {
+                alert('Email already exists!');
+                return;
+            }
+
+            const newPatient = {
+                id: data.users.length + 1,
+                name,
+                email,
+                phone,
+                dob,
+                password,
+                role: 'patient',
+                doctorId: null
+            };
+
+            data.users.push(newPatient);
+            saveData();
+            alert('Registration successful! Please login.');
+            showLogin();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        // Dashboard Functions
+        function showDashboard() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            buildSidebar();
+            updateNotificationCount();
+            
+            if (currentUser.role === 'admin') {
+                showAdminDashboard();
+            } else if (currentUser.role === 'doctor') {
+                showDoctorDashboard();
+            } else {
+                showPatientDashboard();
+            }
+        }
+
+        function buildSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            nav.innerHTML = '';
+
+            const items = [];
+            
+            if (currentUser.role === 'admin') {
+                items.push([
+                    { icon: 'fas fa-chart-line', label: 'Dashboard', action: 'showAdminDashboard()' },
+                    { icon: 'fas fa-user-md', label: 'Doctors', action: 'showDoctors()' },
+                    { icon: 'fas fa-users', label: 'Patients', action: 'showAllPatients()' },
+                    { icon: 'fas fa-hospital', label: 'Departments', action: 'showDepartments()' }
+                ]);
+            } else if (currentUser.role === 'doctor') {
+                items.push([
+                    { icon: 'fas fa-chart-line', label: 'Dashboard', action: 'showDoctorDashboard()' },
+                    { icon: 'fas fa-users', label: 'My Patients', action: 'showDoctorPatients()' },
+                    { icon: 'fas fa-comments', label: 'Messages', action: 'showDoctorMessages()' },
+                    { icon: 'fas fa-microphone', label: 'Voice Notes', action: 'showDoctorVoices()' }
+                ]);
+            } else {
+                items.push([
+                    { icon: 'fas fa-home', label: 'Dashboard', action: 'showPatientDashboard()' },
+                    { icon: 'fas fa-file-medical', label: 'My Records', action: 'showPatientRecords()' },
+                    { icon: 'fas fa-comments', label: 'Messages', action: 'showPatientMessages()' },
+                    { icon: 'fas fa-microphone', label: 'Voice Notes', action: 'showPatientVoices()' },
+                    { icon: 'fas fa-video', label: 'Video Call', action: 'showVideoCallOption()' }
+                ]);
+            }
+
+            items[0].forEach(item => {
+                const btn = document.createElement('button');
+                btn.onclick = () => { eval(item.action); closeSidebar(); };
+                btn.className = 'w-full flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-purple-50 hover:text-purple-600 rounded-lg transition';
+                btn.innerHTML = `<i class="${item.icon} w-5"></i><span>${item.label}</span>`;
+                nav.appendChild(btn);
+            });
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        // Auto-close sidebar on window resize to desktop
+        window.addEventListener('resize', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        function setPageTitle(title) {
+            document.getElementById('pageTitle').textContent = title;
+        }
+
+        // Admin Functions
+        function showAdminDashboard() {
+            setPageTitle('Admin Dashboard');
+            const content = document.getElementById('contentArea');
+            const doctors = data.users.filter(u => u.role === 'doctor');
+            const patients = data.users.filter(u => u.role === 'patient');
+            
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Patients</p>
+                                <p class="text-3xl font-bold text-gray-800">${patients.length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-users text-blue-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Doctors</p>
+                                <p class="text-3xl font-bold text-gray-800">${doctors.length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-md text-green-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Departments</p>
+                                <p class="text-3xl font-bold text-gray-800">8</p>
+                            </div>
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-hospital text-purple-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Messages</p>
+                                <p class="text-3xl font-bold text-gray-800">${data.messages.length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-comments text-orange-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Recent Patients</h3>
+                        <div class="space-y-4">
+                            ${patients.slice(0, 5).map(p => `
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">${p.name.charAt(0)}</div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">${p.name}</p>
+                                            <p class="text-sm text-gray-500">${p.email}</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Active</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            ${data.messages.slice(-5).reverse().map(m => {
+                                const from = data.users.find(u => u.id === m.from);
+                                const to = data.users.find(u => u.id === m.to);
+                                return `
+                                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white">
+                                            <i class="fas fa-comment"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm text-gray-600">${from?.name} → ${to?.name}</p>
+                                            <p class="text-sm text-gray-800 truncate">${m.text}</p>
+                                        </div>
+                                        <span class="text-xs text-gray-400">${m.time.split(' ')[0]}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDoctors() {
+            setPageTitle('Manage Doctors');
+            const content = document.getElementById('contentArea');
+            const doctors = data.users.filter(u => u.role === 'doctor');
+            
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <h3 class="text-lg font-semibold">All Doctors</h3>
+                        <button onclick="showAddDoctorModal()" class="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-medium hover:opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i>Add Doctor
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-500 text-sm border-b">
+                                    <th class="pb-3 font-medium">Doctor</th>
+                                    <th class="pb-3 font-medium">Specialty</th>
+                                    <th class="pb-3 font-medium">Email</th>
+                                    <th class="pb-3 font-medium">Patients</th>
+                                    <th class="pb-3 font-medium">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${doctors.map(d => `
+                                    <tr class="border-b">
+                                        <td class="py-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">${d.name.charAt(0)}</div>
+                                                <span class="font-medium text-gray-800">${d.name}</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-4 text-gray-600">${d.specialty || 'General'}</td>
+                                        <td class="py-4 text-gray-600">${d.email}</td>
+                                        <td class="py-4"><span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">${d.patients?.length || 0}</span></td>
+                                        <td class="py-4">
+                                            <button onclick="removeDoctor(${d.id})" class="px-3 py-1 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition">
+                                                <i class="fas fa-trash mr-1"></i>Remove
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showAddDoctorModal() {
+            const name = prompt('Enter doctor name:');
+            if (!name) return;
+            const email = prompt('Enter doctor email:');
+            if (!email) return;
+            const password = prompt('Enter password:');
+            if (!password) return;
+            const specialty = prompt('Enter specialty:') || 'General';
+
+            const newDoctor = {
+                id: data.users.length + 1,
+                name,
+                email,
+                password,
+                role: 'doctor',
+                specialty,
+                patients: []
+            };
+
+            data.users.push(newDoctor);
+            saveData();
+            showDoctors();
+        }
+
+        function removeDoctor(id) {
+            if (confirm('Are you sure you want to remove this doctor?')) {
+                data.users = data.users.filter(u => u.id !== id);
+                saveData();
+                showDoctors();
+            }
+        }
+
+        function showAllPatients() {
+            setPageTitle('All Patients');
+            const content = document.getElementById('contentArea');
+            const patients = data.users.filter(u => u.role === 'patient');
+            
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-6">Patient Records</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-gray-500 text-sm border-b">
+                                    <th class="pb-3 font-medium">Patient</th>
+                                    <th class="pb-3 font-medium">Email</th>
+                                    <th class="pb-3 font-medium">Phone</th>
+                                    <th class="pb-3 font-medium">Date of Birth</th>
+                                    <th class="pb-3 font-medium">Assigned Doctor</th>
+                                    <th class="pb-3 font-medium">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${patients.map(p => {
+                                    const doctor = data.users.find(u => u.id === p.doctorId);
+                                    return `
+                                        <tr class="border-b">
+                                            <td class="py-4">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-semibold">${p.name.charAt(0)}</div>
+                                                    <span class="font-medium text-gray-800">${p.name}</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 text-gray-600">${p.email}</td>
+                                            <td class="py-4 text-gray-600">${p.phone}</td>
+                                            <td class="py-4 text-gray-600">${p.dob}</td>
+                                            <td class="py-4">${doctor ? `<span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">${doctor.name}</span>` : '<span class="text-gray-400">Not assigned</span>'}</td>
+                                            <td class="py-4">
+                                                <button onclick="assignDoctor(${p.id})" class="px-3 py-1 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition mr-2">
+                                                    <i class="fas fa-user-md mr-1"></i>Assign
+                                                </button>
+                                                <button onclick="removePatient(${p.id})" class="px-3 py-1 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition">
+                                                    <i class="fas fa-trash mr-1"></i>Remove
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function assignDoctor(patientId) {
+            const doctors = data.users.filter(u => u.role === 'doctor');
+            const doctorNames = doctors.map(d => `${d.id} - ${d.name}`).join('\n');
+            const choice = prompt(`Select Doctor ID:\n${doctorNames}`);
+            const doctorId = parseInt(choice);
+            
+            if (doctors.find(d => d.id === doctorId)) {
+                const patient = data.users.find(u => u.id === patientId);
+                const oldDoctorId = patient.doctorId;
+                
+                // Remove from old doctor's patients
+                if (oldDoctorId) {
+                    const oldDoctor = data.users.find(u => u.id === oldDoctorId);
+                    if (oldDoctor.patients) {
+                        oldDoctor.patients = oldDoctor.patients.filter(id => id !== patientId);
+                    }
+                }
+                
+                patient.doctorId = doctorId;
+                
+                const newDoctor = data.users.find(u => u.id === doctorId);
+                if (!newDoctor.patients) newDoctor.patients = [];
+                if (!newDoctor.patients.includes(patientId)) {
+                    newDoctor.patients.push(patientId);
+                }
+                
+                saveData();
+                showAllPatients();
+            } else {
+                alert('Invalid doctor ID!');
+            }
+        }
+
+        function removePatient(id) {
+            if (confirm('Are you sure you want to remove this patient?')) {
+                const patient = data.users.find(u => u.id === id);
+                if (patient.doctorId) {
+                    const doctor = data.users.find(u => u.id === patient.doctorId);
+                    if (doctor.patients) {
+                        doctor.patients = doctor.patients.filter(pid => pid !== id);
+                    }
+                }
+                data.users = data.users.filter(u => u.id !== id);
+                saveData();
+                showAllPatients();
+            }
+        }
+
+        function showDepartments() {
+            setPageTitle('Departments');
+            const departments = [
+                { name: 'Cardiology', doctors: 5, color: 'red' },
+                { name: 'Neurology', doctors: 3, color: 'blue' },
+                { name: 'Orthopedics', doctors: 4, color: 'green' },
+                { name: 'Pediatrics', doctors: 6, color: 'yellow' },
+                { name: 'Dermatology', doctors: 2, color: 'purple' },
+                { name: 'Oncology', doctors: 4, color: 'pink' },
+                { name: 'Emergency', doctors: 8, color: 'orange' },
+                { name: 'Radiology', doctors: 3, color: 'teal' }
+            ];
+
+            const content = document.getElementById('contentArea');
+            content.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    ${departments.map(d => `
+                        <div class="bg-white rounded-xl shadow-sm p-6 hover:shadow-lg transition">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 bg-${d.color}-100 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-stethoscope text-${d.color}-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">${d.name}</h4>
+                                    <p class="text-sm text-gray-500">${d.doctors} Doctors</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-500"><i class="fas fa-users mr-1"></i>Active Patients</span>
+                                <span class="font-medium text-gray-800">${Math.floor(Math.random() * 50) + 20}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Doctor Functions
+        function showDoctorDashboard() {
+            setPageTitle('Doctor Dashboard');
+            const content = document.getElementById('contentArea');
+            const patients = data.users.filter(u => currentUser.patients?.includes(u.id));
+            const myMessages = data.messages.filter(m => m.to === currentUser.id || m.from === currentUser.id);
+            const unreadCount = myMessages.filter(m => !m.read && m.to === currentUser.id).length;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">My Patients</p>
+                                <p class="text-3xl font-bold text-gray-800">${patients.length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-users text-blue-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Unread Messages</p>
+                                <p class="text-3xl font-bold text-gray-800">${unreadCount}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-envelope text-orange-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Voice Notes</p>
+                                <p class="text-3xl font-bold text-gray-800">${data.voiceNotes.filter(v => v.to === currentUser.id || v.from === currentUser.id).length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-microphone text-purple-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">My Patients</h3>
+                        <div class="space-y-4">
+                            ${patients.length > 0 ? patients.map(p => `
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">${p.name.charAt(0)}</div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">${p.name}</p>
+                                            <p class="text-sm text-gray-500">${p.email}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="startVideoCall(${p.id})" class="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition" title="Video Call">
+                                            <i class="fas fa-video"></i>
+                                        </button>
+                                        <button onclick="showDoctorChatWith(${p.id})" class="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition" title="Message">
+                                            <i class="fas fa-comment"></i>
+                                        </button>
+                                        <button onclick="viewPatientRecords(${p.id})" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition" title="Records">
+                                            <i class="fas fa-file-medical"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('') : '<p class="text-gray-500 text-center py-4">No patients assigned yet</p>'}
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Recent Messages</h3>
+                        <div class="space-y-4">
+                            ${myMessages.slice(-5).reverse().map(m => {
+                                const from = data.users.find(u => u.id === m.from);
+                                return `
+                                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onclick="showDoctorChatWith(${from.id})">
+                                        <div class="w-10 h-10 bg-${m.from === currentUser.id ? 'blue' : 'green'}-500 rounded-full flex items-center justify-center text-white font-semibold">${from.name.charAt(0)}</div>
+                                        <div class="flex-1">
+                                            <p class="font-medium text-gray-800">${from.name}</p>
+                                            <p class="text-sm text-gray-500 truncate">${m.text}</p>
+                                        </div>
+                                        <span class="text-xs text-gray-400">${m.time.split(' ')[0]}</span>
+                                    </div>
+                                `;
+                            }).join('') || '<p class="text-gray-500 text-center py-4">No messages yet</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDoctorPatients() {
+            setPageTitle('My Patients');
+            const content = document.getElementById('contentArea');
+            const patients = data.users.filter(u => currentUser.patients?.includes(u.id));
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-6">Patient List</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${patients.map(p => {
+                            const records = data.medicalRecords.filter(r => r.patientId === p.id);
+                            return `
+                                <div class="border rounded-xl p-6 hover:shadow-lg transition">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white text-xl font-bold">${p.name.charAt(0)}</div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">${p.name}</h4>
+                                            <p class="text-sm text-gray-500">${p.email}</p>
+                                            <p class="text-sm text-gray-500">DOB: ${p.dob}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="startVideoCall(${p.id})" class="flex-1 py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition text-sm">
+                                            <i class="fas fa-video mr-1"></i>Video Call
+                                        </button>
+                                        <button onclick="showDoctorChatWith(${p.id})" class="flex-1 py-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition text-sm">
+                                            <i class="fas fa-comment mr-1"></i>Message
+                                        </button>
+                                    </div>
+                                    <button onclick="viewPatientRecords(${p.id})" class="w-full mt-2 py-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition text-sm">
+                                        <i class="fas fa-file-medical mr-1"></i>View Records (${records.length})
+                                    </button>
+                                </div>
+                            `;
+                        }).join('') || '<p class="text-gray-500 text-center py-8 col-span-full">No patients assigned yet</p>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDoctorMessages() {
+            setPageTitle('Messages');
+            const content = document.getElementById('contentArea');
+            const patients = data.users.filter(u => currentUser.patients?.includes(u.id));
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 h-[600px]">
+                        <div class="border-r">
+                            <div class="p-4 border-b">
+                                <input type="text" placeholder="Search patients..." class="w-full px-4 py-2 bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div class="overflow-y-auto h-full pb-4">
+                                ${patients.map(p => {
+                                    const lastMsg = data.messages.filter(m => (m.from === currentUser.id && m.to === p.id) || (m.from === p.id && m.to === currentUser.id)).pop();
+                                    const unread = data.messages.filter(m => m.from === p.id && m.to === currentUser.id && !m.read).length;
+                                    return `
+                                        <div onclick="showDoctorChatWith(${p.id})" class="flex items-center gap-3 p-4 hover:bg-gray-50 cursor-pointer ${unread > 0 ? 'bg-blue-50' : ''}">
+                                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-semibold">${p.name.charAt(0)}</div>
+                                            <div class="flex-1">
+                                                <div class="flex justify-between">
+                                                    <h4 class="font-medium text-gray-800">${p.name}</h4>
+                                                    <span class="text-xs text-gray-400">${lastMsg?.time.split(' ')[0] || ''}</span>
+                                                </div>
+                                                <p class="text-sm text-gray-500 truncate">${lastMsg?.text || 'No messages yet'}</p>
+                                            </div>
+                                            ${unread > 0 ? `<span class="w-5 h-5 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center">${unread}</span>` : ''}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 flex items-center justify-center bg-gray-50">
+                            <div class="text-center text-gray-400">
+                                <i class="fas fa-comments text-4xl mb-2"></i>
+                                <p>Select a patient to start messaging</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDoctorChatWith(patientId) {
+            const patient = data.users.find(u => u.id === patientId);
+            const content = document.getElementById('contentArea');
+            
+            // Mark messages as read
+            data.messages.filter(m => m.from === patientId && m.to === currentUser.id).forEach(m => m.read = true);
+            saveData();
+
+            const messages = data.messages.filter(m => (m.from === currentUser.id && m.to === patientId) || (m.from === patientId && m.to === currentUser.id));
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="flex items-center gap-4 p-4 border-b">
+                        <button onclick="showDoctorMessages()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-semibold">${patient.name.charAt(0)}</div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">${patient.name}</h4>
+                            <p class="text-sm text-green-500">Online</p>
+                        </div>
+                        <div class="ml-auto flex gap-2">
+                            <button onclick="openVoiceModal(${patientId})" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition" title="Voice Note">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button onclick="startVideoCall(${patientId})" class="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition" title="Video Call">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="h-[400px] overflow-y-auto p-4 space-y-4 bg-gray-50" id="chatMessages">
+                        ${messages.map(m => `
+                            <div class="flex ${m.from === currentUser.id ? 'justify-end' : 'justify-start'}">
+                                <div class="max-w-xs lg:max-w-md ${m.from === currentUser.id ? 'bg-blue-500 text-white' : 'bg-white'} rounded-2xl px-4 py-3 shadow-sm">
+                                    <p>${m.text}</p>
+                                    <p class="text-xs ${m.from === currentUser.id ? 'text-blue-200' : 'text-gray-400'} mt-1">${m.time}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="p-4 border-t">
+                        <div class="flex gap-2">
+                            <input type="text" id="messageInput" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMessage(${patientId})">
+                            <button onclick="sendMessage(${patientId})" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:opacity-90 transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showDoctorVoices() {
+            setPageTitle('Voice Notes');
+            const content = document.getElementById('contentArea');
+            const voices = data.voiceNotes.filter(v => v.to === currentUser.id || v.from === currentUser.id);
+            const patients = data.users.filter(u => currentUser.patients?.includes(u.id));
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Send Voice Note</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600 mb-2">Select Patient</label>
+                                <select id="voicePatientSelect" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <option value="">Choose a patient...</option>
+                                    ${patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                                </select>
+                            </div>
+                            <button onclick="openVoiceModal(null)" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                <i class="fas fa-microphone mr-2"></i>Record Voice Note
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Voice Notes History</h3>
+                        <div class="space-y-4 max-h-96 overflow-y-auto">
+                            ${voices.length > 0 ? voices.reverse().map(v => {
+                                const other = data.users.find(u => u.id === (v.from === currentUser.id ? v.to : v.from));
+                                return `
+                                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 ${v.from === currentUser.id ? 'bg-blue-500' : 'bg-green-500'} rounded-full flex items-center justify-center text-white font-semibold">${other.name.charAt(0)}</div>
+                                        <div class="flex-1">
+                                            <p class="font-medium text-gray-800">${v.from === currentUser.id ? 'To' : 'From'} ${other.name}</p>
+                                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                                <i class="fas fa-clock"></i>
+                                                <span>${v.duration}s</span>
+                                                <span>•</span>
+                                                <span>${v.time}</span>
+                                            </div>
+                                        </div>
+                                        <button class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('') : '<p class="text-gray-500 text-center py-8">No voice notes yet</p>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewPatientRecords(patientId) {
+            const patient = data.users.find(u => u.id === patientId);
+            const records = data.medicalRecords.filter(r => r.patientId === patientId);
+            const content = document.getElementById('contentArea');
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center gap-4 mb-6">
+                        <button onclick="showDoctorPatients()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-semibold">${patient.name.charAt(0)}</div>
+                        <div>
+                            <h3 class="text-lg font-semibold">${patient.name}'s Medical Records</h3>
+                            <p class="text-sm text-gray-500">${patient.email} • ${patient.phone}</p>
+                        </div>
+                        <button onclick="addMedicalRecord(${patientId})" class="ml-auto px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-medium hover:opacity-90 transition">
+                            <i class="fas fa-plus mr-2"></i>Add Record
+                        </button>
+                    </div>
+                    
+                    ${records.length > 0 ? `
+                        <div class="space-y-4">
+                            ${records.map(r => `
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">${r.diagnosis}</h4>
+                                            <p class="text-sm text-gray-500">${r.date}</p>
+                                        </div>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">${data.users.find(u => u.id === r.doctorId)?.name || 'Unknown'}</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-3">${r.notes}</p>
+                                    <div class="flex gap-4 text-sm">
+                                        <span class="text-gray-500"><i class="fas fa-heartbeat mr-1"></i>BP: ${r.vitals?.bp || 'N/A'}</span>
+                                        <span class="text-gray-500"><i class="fas fa-heart mr-1"></i>HR: ${r.vitals?.heartRate || 'N/A'} bpm</span>
+                                        <span class="text-gray-500"><i class="fas fa-thermometer-half mr-1"></i>Temp: ${r.vitals?.temp || 'N/A'}°F</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '<p class="text-gray-500 text-center py-8">No medical records found</p>'}
+                </div>
+            `;
+        }
+
+        function addMedicalRecord(patientId) {
+            const diagnosis = prompt('Diagnosis:');
+            if (!diagnosis) return;
+            const notes = prompt('Notes:');
+            if (!notes) return;
+            const bp = prompt('Blood Pressure (e.g., 120/80):') || 'N/A';
+            const hr = prompt('Heart Rate (bpm):') || 'N/A';
+            const temp = prompt('Temperature (°F):') || 'N/A';
+
+            const record = {
+                id: data.medicalRecords.length + 1,
+                patientId,
+                doctorId: currentUser.id,
+                date: new Date().toISOString().split('T')[0],
+                diagnosis,
+                notes,
+                vitals: { bp, heartRate: hr, temp }
+            };
+
+            data.medicalRecords.push(record);
+            saveData();
+            viewPatientRecords(patientId);
+        }
+
+        // Patient Functions
+        function showPatientDashboard() {
+            setPageTitle('Dashboard');
+            const content = document.getElementById('contentArea');
+            const doctor = data.users.find(u => u.id === currentUser.doctorId);
+            const messages = data.messages.filter(m => m.to === currentUser.id || m.from === currentUser.id);
+            const unread = messages.filter(m => !m.read && m.to === currentUser.id).length;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">My Doctor</p>
+                                <p class="text-xl font-bold text-gray-800">${doctor ? doctor.name : 'Not Assigned'}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-md text-green-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Medical Records</p>
+                                <p class="text-3xl font-bold text-gray-800">${data.medicalRecords.filter(r => r.patientId === currentUser.id).length}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-file-medical text-blue-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Unread Messages</p>
+                                <p class="text-3xl font-bold text-gray-800">${unread}</p>
+                            </div>
+                            <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-envelope text-orange-600 text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                ${doctor ? `
+                    <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4">My Doctor</h3>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">${doctor.name.charAt(0)}</div>
+                            <div class="text-center sm:text-left flex-1">
+                                <h4 class="text-xl font-semibold text-gray-800">Dr. ${doctor.name}</h4>
+                                <p class="text-gray-500">${doctor.specialty || 'General Practice'}</p>
+                                <p class="text-gray-500">${doctor.email}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="startVideoCall(${doctor.id})" class="px-4 py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition">
+                                    <i class="fas fa-video mr-2"></i>Video Call
+                                </button>
+                                <button onclick="showPatientChatWith(${doctor.id})" class="px-4 py-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition">
+                                    <i class="fas fa-comment mr-2"></i>Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-6 text-center">
+                        <i class="fas fa-exclamation-circle text-yellow-500 text-3xl mb-2"></i>
+                        <p class="text-yellow-700">You haven't been assigned a doctor yet. Please contact the admin.</p>
+                    </div>
+                `}
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-4">Recent Messages</h3>
+                    <div class="space-y-4">
+                        ${messages.length > 0 ? messages.slice(-5).reverse().map(m => {
+                            const other = data.users.find(u => u.id === (m.from === currentUser.id ? m.to : m.from));
+                            return `
+                                <div onclick="showPatientChatWith(${other.id})" class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+                                    <div class="w-10 h-10 bg-${m.from === currentUser.id ? 'blue' : 'green'}-500 rounded-full flex items-center justify-center text-white font-semibold">${other.name.charAt(0)}</div>
+                                    <div class="flex-1">
+                                        <p class="font-medium text-gray-800">${m.from === currentUser.id ? 'To' : 'From'} ${other.name}</p>
+                                        <p class="text-sm text-gray-500 truncate">${m.text}</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">${m.time}</span>
+                                </div>
+                            `;
+                        }).join('') : '<p class="text-gray-500 text-center py-4">No messages yet</p>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function showPatientRecords() {
+            setPageTitle('My Medical Records');
+            const content = document.getElementById('contentArea');
+            const records = data.medicalRecords.filter(r => r.patientId === currentUser.id);
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-6">Medical History</h3>
+                    ${records.length > 0 ? `
+                        <div class="space-y-4">
+                            ${records.map(r => {
+                                const doctor = data.users.find(u => u.id === r.doctorId);
+                                return `
+                                    <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                        <div class="flex justify-between items-start mb-3">
+                                            <div>
+                                                <h4 class="font-semibold text-gray-800">${r.diagnosis}</h4>
+                                                <p class="text-sm text-gray-500">${r.date}</p>
+                                            </div>
+                                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">Dr. ${doctor?.name || 'Unknown'}</span>
+                                        </div>
+                                        <p class="text-gray-600 mb-3">${r.notes}</p>
+                                        <div class="flex flex-wrap gap-4 text-sm">
+                                            <span class="px-3 py-1 bg-red-100 text-red-600 rounded-full">
+                                                <i class="fas fa-heartbeat mr-1"></i>BP: ${r.vitals?.bp || 'N/A'}
+                                            </span>
+                                            <span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full">
+                                                <i class="fas fa-heart mr-1"></i>HR: ${r.vitals?.heartRate || 'N/A'} bpm
+                                            </span>
+                                            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full">
+                                                <i class="fas fa-thermometer-half mr-1"></i>Temp: ${r.vitals?.temp || 'N/A'}°F
+                                            </span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : `
+                        <div class="text-center py-12">
+                            <i class="fas fa-file-medical text-gray-300 text-5xl mb-4"></i>
+                            <p class="text-gray-500">No medical records found</p>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function showPatientMessages() {
+            setPageTitle('Messages');
+            const content = document.getElementById('contentArea');
+            const doctor = data.users.find(u => u.id === currentUser.doctorId);
+
+            if (!doctor) {
+                content.innerHTML = `
+                    <div class="bg-white rounded-xl shadow-sm p-12 text-center">
+                        <i class="fas fa-user-md text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">No Doctor Assigned</h3>
+                        <p class="text-gray-500">Please contact the hospital to assign you a doctor.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const messages = data.messages.filter(m => (m.from === currentUser.id && m.to === doctor.id) || (m.from === doctor.id && m.to === currentUser.id));
+
+            // Mark messages as read
+            data.messages.filter(m => m.from === doctor.id && m.to === currentUser.id).forEach(m => m.read = true);
+            saveData();
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="flex items-center gap-4 p-4 border-b">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">${doctor.name.charAt(0)}</div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">Dr. ${doctor.name}</h4>
+                            <p class="text-sm text-green-500">${doctor.specialty || 'General Practice'}</p>
+                        </div>
+                        <button onclick="openVoiceModal(${doctor.id})" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition" title="Voice Note">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button onclick="startVideoCall(${doctor.id})" class="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition" title="Video Call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                    </div>
+                    <div class="h-[400px] overflow-y-auto p-4 space-y-4 bg-gray-50" id="patientChatMessages">
+                        ${messages.length > 0 ? messages.map(m => `
+                            <div class="flex ${m.from === currentUser.id ? 'justify-end' : 'justify-start'}">
+                                <div class="max-w-xs lg:max-w-md ${m.from === currentUser.id ? 'bg-blue-500 text-white' : 'bg-white'} rounded-2xl px-4 py-3 shadow-sm">
+                                    <p>${m.text}</p>
+                                    <p class="text-xs ${m.from === currentUser.id ? 'text-blue-200' : 'text-gray-400'} mt-1">${m.time}</p>
+                                </div>
+                            </div>
+                        `).join('') : `
+                            <div class="text-center text-gray-400 py-12">
+                                <i class="fas fa-comments text-4xl mb-2"></i>
+                                <p>No messages yet. Start a conversation with your doctor!</p>
+                            </div>
+                        `}
+                    </div>
+                    <div class="p-4 border-t">
+                        <div class="flex gap-2">
+                            <input type="text" id="patientMessageInput" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendPatientMessage(${doctor.id})">
+                            <button onclick="sendPatientMessage(${doctor.id})" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:opacity-90 transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showPatientChatWith(doctorId) {
+            showPatientMessages();
+        }
+
+        function showPatientVoices() {
+            setPageTitle('Voice Notes');
+            const content = document.getElementById('contentArea');
+            const voices = data.voiceNotes.filter(v => v.to === currentUser.id || v.from === currentUser.id);
+            const doctor = data.users.find(u => u.id === currentUser.doctorId);
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Send Voice Note</h3>
+                        ${doctor ? `
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">${doctor.name.charAt(0)}</div>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Dr. ${doctor.name}</p>
+                                        <p class="text-sm text-gray-500">${doctor.specialty || 'General Practice'}</p>
+                                    </div>
+                                </div>
+                                <button onclick="openVoiceModal(${doctor.id})" class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                    <i class="fas fa-microphone mr-2"></i>Record Voice Note
+                                </button>
+                            </div>
+                        ` : `
+                            <p class="text-gray-500 text-center py-4">No doctor assigned</p>
+                        `}
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Voice Notes History</h3>
+                        <div class="space-y-4 max-h-96 overflow-y-auto">
+                            ${voices.length > 0 ? voices.reverse().map(v => {
+                                const other = data.users.find(u => u.id === (v.from === currentUser.id ? v.to : v.from));
+                                return `
+                                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                                        <div class="w-10 h-10 ${v.from === currentUser.id ? 'bg-blue-500' : 'bg-green-500'} rounded-full flex items-center justify-center text-white font-semibold">${other.name.charAt(0)}</div>
+                                        <div class="flex-1">
+                                            <p class="font-medium text-gray-800">${v.from === currentUser.id ? 'To' : 'From'} Dr. ${other.name}</p>
+                                            <div class="flex items-center gap-2 text-sm text-gray-500">
+                                                <i class="fas fa-clock"></i>
+                                                <span>${v.duration}s</span>
+                                                <span>•</span>
+                                                <span>${v.time}</span>
+                                            </div>
+                                        </div>
+                                        <button class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('') : `
+                                <div class="text-center py-12">
+                                    <i class="fas fa-microphone text-gray-300 text-5xl mb-4"></i>
+                                    <p class="text-gray-500">No voice notes yet</p>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showVideoCallOption() {
+            setPageTitle('Video Call');
+            const content = document.getElementById('contentArea');
+            const doctor = data.users.find(u => u.id === currentUser.doctorId);
+
+            content.innerHTML = `
+                <div class="bg-white rounded-xl shadow-sm p-12 text-center">
+                    <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto flex items-center justify-center mb-6 relative">
+                        <div class="absolute inset-0 rounded-full border-4 border-blue-300 pulse-ring"></div>
+                        <i class="fas fa-video text-white text-4xl"></i>
+                    </div>
+                    ${doctor ? `
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">Video Call with Dr. ${doctor.name}</h3>
+                        <p class="text-gray-500 mb-8">${doctor.specialty || 'General Practice'}</p>
+                        <button onclick="startVideoCall(${doctor.id})" class="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:opacity-90 transition shadow-lg">
+                            <i class="fas fa-video mr-2"></i>Start Video Call
+                        </button>
+                    ` : `
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-2">No Doctor Assigned</h3>
+                        <p class="text-gray-500 mb-8">Please contact the hospital to assign you a doctor.</p>
+                    `}
+                </div>
+            `;
+        }
+
+        // Messaging Functions
+        function sendMessage(toId) {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const message = {
+                id: data.messages.length + 1,
+                from: currentUser.id,
+                to: toId,
+                text,
+                time: new Date().toLocaleString(),
+                read: false
+            };
+
+            data.messages.push(message);
+            saveData();
+            input.value = '';
+
+            // Refresh chat
+            if (currentUser.role === 'doctor') {
+                showDoctorChatWith(toId);
+            } else {
+                showPatientMessages();
+            }
+        }
+
+        function sendPatientMessage(toId) {
+            const input = document.getElementById('patientMessageInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const message = {
+                id: data.messages.length + 1,
+                from: currentUser.id,
+                to: toId,
+                text,
+                time: new Date().toLocaleString(),
+                read: false
+            };
+
+            data.messages.push(message);
+            saveData();
+            input.value = '';
+            showPatientMessages();
+        }
+
+        // Voice Recording Functions
+        function openVoiceModal(toId) {
+            document.getElementById('voiceModal').classList.remove('hidden');
+            document.getElementById('voiceModal').dataset.toId = toId;
+            resetVoiceModal();
+        }
+
+        function closeVoiceModal() {
+            document.getElementById('voiceModal').classList.add('hidden');
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        }
+
+        function resetVoiceModal() {
+            currentVoiceBlob = null;
+            recordedChunks = [];
+            recordingSeconds = 0;
+            document.getElementById('recordingIndicator').classList.add('hidden');
+            document.getElementById('voicePreview').classList.add('hidden');
+            document.getElementById('sendVoiceBtn').classList.add('hidden');
+            document.getElementById('recordHint').textContent = 'Tap to start recording';
+            document.getElementById('recordingTime').textContent = '00:00';
+            document.getElementById('recordBtn').innerHTML = '<i class="fas fa-microphone text-3xl"></i>';
+            document.getElementById('recordBtn').classList.remove('bg-red-600');
+            document.getElementById('recordBtn').classList.add('bg-gradient-to-r', 'from-red-500', 'to-pink-500');
+        }
+
+        async function toggleRecording() {
+            const btn = document.getElementById('recordBtn');
+            
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                btn.innerHTML = '<i class="fas fa-microphone text-3xl"></i>';
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-gradient-to-r', 'from-red-500', 'to-pink-500');
+                clearInterval(recordingInterval);
+                document.getElementById('recordHint').textContent = 'Tap to record again';
+            } else {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    recordedChunks = [];
+
+                    mediaRecorder.ondataavailable = (e) => {
+                        if (e.data.size > 0) {
+                            recordedChunks.push(e.data);
+                        }
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        currentVoiceBlob = new Blob(recordedChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(currentVoiceBlob);
+                        document.getElementById('audioPlayer').src = audioUrl;
+                        document.getElementById('voicePreview').classList.remove('hidden');
+                        document.getElementById('sendVoiceBtn').classList.remove('hidden');
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    mediaRecorder.start();
+                    btn.innerHTML = '<i class="fas fa-stop text-3xl"></i>';
+                    btn.classList.remove('bg-gradient-to-r', 'from-red-500', 'to-pink-500');
+                    btn.classList.add('bg-red-600');
+                    document.getElementById('recordingIndicator').classList.remove('hidden');
+                    document.getElementById('recordHint').textContent = 'Recording...';
+
+                    recordingSeconds = 0;
+                    recordingInterval = setInterval(() => {
+                        recordingSeconds++;
+                        const mins = Math.floor(recordingSeconds / 60).toString().padStart(2, '0');
+                        const secs = (recordingSeconds % 60).toString().padStart(2, '0');
+                        document.getElementById('recordingTime').textContent = `${mins}:${secs}`;
+                    }, 1000);
+                } catch (err) {
+                    alert('Could not access microphone. Please allow microphone access.');
+                    console.error(err);
+                }
+            }
+        }
+
+        function sendVoiceNote() {
+            const toId = parseInt(document.getElementById('voiceModal').dataset.toId);
+            if (!toId || !currentVoiceBlob) {
+                alert('Please record a voice note first');
+                return;
+            }
+
+            const voiceNote = {
+                id: data.voiceNotes.length + 1,
+                from: currentUser.id,
+                to: toId,
+                duration: recordingSeconds,
+                time: new Date().toLocaleString(),
+                audioUrl: ''
+            };
+
+            data.voiceNotes.push(voiceNote);
+            saveData();
+            closeVoiceModal();
+            alert('Voice note sent successfully!');
+
+            // Refresh voice notes page
+            if (currentUser.role === 'doctor') {
+                showDoctorVoices();
+            } else {
+                showPatientVoices();
+            }
+        }
+
+        // Video Call Functions
+        function startVideoCall(userId) {
+            const user = data.users.find(u => u.id === userId);
+            document.getElementById('remoteAvatar').textContent = user.name.charAt(0);
+            document.getElementById('remoteName').textContent = user.name;
+            document.getElementById('localAvatar').textContent = currentUser.name.charAt(0);
+            document.getElementById('videoCallModal').classList.remove('hidden');
+            
+            document.getElementById('callStatus').textContent = 'Connecting...';
+            setTimeout(() => {
+                document.getElementById('callStatus').textContent = 'Connected';
+            }, 2000);
+        }
+
+        function endCall() {
+            document.getElementById('videoCallModal').classList.add('hidden');
+            isMicOn = true;
+            isCamOn = true;
+            document.getElementById('micBtn').innerHTML = '<i class="fas fa-microphone text-xl"></i>';
+            document.getElementById('micBtn').classList.remove('bg-red-600');
+            document.getElementById('micBtn').classList.add('bg-gray-600');
+            document.getElementById('camBtn').innerHTML = '<i class="fas fa-video text-xl"></i>';
+            document.getElementById('camBtn').classList.remove('bg-red-600');
+            document.getElementById('camBtn').classList.add('bg-gray-600');
+        }
+
+        function toggleMic() {
+            isMicOn = !isMicOn;
+            const btn = document.getElementById('micBtn');
+            if (isMicOn) {
+                btn.innerHTML = '<i class="fas fa-microphone text-xl"></i>';
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-gray-600');
+            } else {
+                btn.innerHTML = '<i class="fas fa-microphone-slash text-xl"></i>';
+                btn.classList.remove('bg-gray-600');
+                btn.classList.add('bg-red-600');
+            }
+        }
+
+        function toggleCam() {
+            isCamOn = !isCamOn;
+            const btn = document.getElementById('camBtn');
+            if (isCamOn) {
+                btn.innerHTML = '<i class="fas fa-video text-xl"></i>';
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-gray-600');
+            } else {
+                btn.innerHTML = '<i class="fas fa-video-slash text-xl"></i>';
+                btn.classList.remove('bg-gray-600');
+                btn.classList.add('bg-red-600');
+            }
+        }
+
+        // Notifications
+        function updateNotificationCount() {
+            const notifications = data.notifications.filter(n => n.userId === currentUser.id && !n.read);
+            document.getElementById('notifCount').textContent = notifications.length;
+            document.getElementById('notifCount').style.display = notifications.length > 0 ? 'flex' : 'none';
+        }
+
+        function showNotifications() {
+            const panel = document.getElementById('notifPanel');
+            const list = document.getElementById('notifList');
+            const notifications = data.notifications.filter(n => n.userId === currentUser.id);
+
+            list.innerHTML = notifications.length > 0 ? notifications.map(n => `
+                <div class="p-4 border-b ${n.read ? 'bg-white' : 'bg-blue-50'} cursor-pointer hover:bg-gray-50" onclick="readNotification(${n.id})">
+                    <p class="text-gray-800 ${n.read ? '' : 'font-medium'}">${n.message}</p>
+                    <p class="text-sm text-gray-500 mt-1">${n.time}</p>
+                </div>
+            `).join('') : '<p class="p-4 text-center text-gray-500">No notifications</p>';
+
+            panel.classList.remove('hidden');
+        }
+
+        function hideNotifications() {
+            document.getElementById('notifPanel').classList.add('hidden');
+        }
+
+        function readNotification(id) {
+            const notif = data.notifications.find(n => n.id === id);
+            if (notif) notif.read = true;
+            saveData();
+            updateNotificationCount();
+            showNotifications();
+        }
+
+        // Utility Functions
+        function saveData() {
+            localStorage.setItem('hospitalData', JSON.stringify(data));
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+        });
+    </script>
+
+    <!-- 
+    ═══════════════════════════════════════════════════════════════════════════════
+    CODE DOCUMENTATION & FOOTNOTES
+    MediCare Connect - Hospital Management System
+    ═══════════════════════════════════════════════════════════════════════════════
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 1: HTML STRUCTURE & META TAGS (Lines 1-8)                           │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ DOCTYPE: Declares this as HTML5 document                                    │
+    │ Meta Charset: UTF-8 encoding for proper character display                   │
+    │ Viewport: Makes the page responsive on all devices                          │
+    │ Title: "MediCare Connect - Hospital Management System"                      │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 2: EXTERNAL LIBRARIES (Lines 9-10)                                  │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ Tailwind CSS: Utility-first CSS framework via CDN                           │
+    │ Font Awesome: Icon library for medical, navigation icons                    │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 3: CSS STYLES (Lines 11-53)                                         │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ @import: Loads Inter font from Google Fonts                                 │
+    │ .gradient-bg: Purple-blue gradient for auth pages                           │
+    │ .glass: Semi-transparent white background with blur effect                  │
+    │ .voice-wave: Animation for recording indicator                              │
+    │ .pulse-ring: Pulsing animation for video call button                        │
+    │ .slide-in: Animation for panels sliding from right                          │
+    │ .notification-dot: Creates red dot indicator for unread notifications        │
+    │ Custom scrollbar styling for better aesthetics                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 4: AUTH SECTION HTML (Lines 54-140)                                 │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ #authSection: Main container for login/register                             │
+    │ Login Form: Email and password inputs with sign-in button                   │
+    │ Register Form: Full registration with name, email, phone, DOB, password      │
+    │ Demo Accounts Box: Shows credentials for testing                            │
+    │ Purpose: User authentication interface                                       │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 5: DASHBOARD HTML (Lines 141-235)                                   │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ #dashboardSection: Main app container (hidden by default)                    │
+    │ #sidebar: Fixed navigation menu with role-based items                       │
+    │ Top Bar: Hamburger menu (mobile), page title, notifications, user info       │
+    │ #contentArea: Dynamic content area that changes based on navigation          │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 6: VIDEO CALL MODAL (Lines 236-270)                                 │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ Full-screen overlay for video calls                                         │
+    │ Remote user avatar and name display                                         │
+    │ Local user picture-in-picture preview                                        │
+    │ Control buttons: Microphone toggle, Camera toggle, End call                  │
+    │ Simulated call status (Connecting → Connected)                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 7: VOICE RECORDING MODAL (Lines 271-307)                            │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ Recording indicator with animated wave bars                                 │
+    │ Timer display for recording duration                                       │
+    │ Audio player for preview after recording                                    │
+    │ Record/Stop button with visual feedback                                     │
+    │ Send button to deliver voice note                                           │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 8: NOTIFICATION PANEL (Lines 308-318)                               │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ Slide-in panel from right side                                              │
+    │ List of notifications with read/unread states                               │
+    │ Click to mark as read and dismiss                                           │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 9: JAVASCRIPT - DATA INITIALIZATION (Lines 321-393)                │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ defaultData: Default users, medical records, messages, voice notes          │
+    │ localStorage: Persists data between browser sessions                        │
+    │ Global variables: currentUser, mediaRecorder, recording states              │
+    │ Purpose: Initialize app with sample data and session handling               │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 10: AUTHENTICATION FUNCTIONS (Lines 395-460)                        │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ showRegister(): Toggles between login and register forms                    │
+    │ showLogin(): Returns to login form                                          │
+    │ login(): Validates credentials and sets user session                        │
+    │ register(): Creates new patient account with validation                     │
+    │ logout(): Clears session and returns to auth page                           │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 11: DASHBOARD FUNCTIONS (Lines 462-525)                             │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ showDashboard(): Main entry point, shows role-specific dashboard            │
+    │ buildSidebar(): Creates navigation based on user role                       │
+    │ toggleSidebar(): Opens/closes mobile menu                                    │
+    │ closeSidebar(): Closes sidebar after navigation on mobile                   │
+    │ setPageTitle(): Updates the page title in top bar                           │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 12: ADMIN FUNCTIONS (Lines 527-746)                                 │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ showAdminDashboard(): Statistics and overview panels                        │
+    │ showDoctors(): Table view of all doctors with add/remove options            │
+    │ showAddDoctorModal(): Prompts for new doctor details                        │
+    │ removeDoctor(): Removes doctor from system                                  │
+    │ showAllPatients(): Table view of all patients                               │
+    │ assignDoctor(): Assigns/reassigns doctor to patient                         │
+    │ removePatient(): Removes patient and updates doctor records                 │
+    │ showDepartments(): Displays hospital departments                            │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 13: DOCTOR FUNCTIONS (Lines 748-1080)                               │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ showDoctorDashboard(): Patient stats, messages, voice notes overview         │
+    │ showDoctorPatients(): Card view of assigned patients                        │
+    │ showDoctorMessages(): Chat interface with patient list                      │
+    │ showDoctorChatWith(): Individual conversation view                          │
+    │ showDoctorVoices(): Send/receive voice notes interface                      │
+    │ viewPatientRecords(): Medical records with add option                       │
+    │ addMedicalRecord(): Adds new diagnosis, notes, vitals                       │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 14: PATIENT FUNCTIONS (Lines 1082-1337)                             │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ showPatientDashboard(): Assigned doctor, records, messages overview          │
+    │ showPatientRecords(): View own medical history                              │
+    │ showPatientMessages(): Chat with assigned doctor                            │
+    │ showPatientChatWith(): Navigate to doctor chat                              │
+    │ showPatientVoices(): Send/receive voice notes to doctor                     │
+    │ showVideoCallOption(): Video call initiation screen                         │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 15: MESSAGING FUNCTIONS (Lines 1339-1378)                           │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ sendMessage(): Sends message from doctor to patient                        │
+    │ sendPatientMessage(): Sends message from patient to doctor                  │
+    │ Both create message object, save to localStorage, refresh chat view         │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 16: VOICE RECORDING FUNCTIONS (Lines 1380-1484)                     │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ openVoiceModal(): Opens voice recording interface                           │
+    │ closeVoiceModal(): Closes modal and stops recording                        │
+    │ resetVoiceModal(): Clears previous recording state                          │
+    │ toggleRecording(): Uses MediaRecorder API to capture audio                  │
+    │   - Requests microphone access                                              │
+    │   - Records audio chunks                                                    │
+    │   - Creates Blob on stop                                                   │
+    │   - Updates UI with timer and wave animation                               │
+    │ sendVoiceNote(): Saves voice note metadata to system                        │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 17: VIDEO CALL FUNCTIONS (Lines 1486-1553)                          │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ startVideoCall(): Opens video call modal with user info                     │
+    │   - Sets remote and local user avatars                                      │
+    │   - Simulates connection delay                                              │
+    │ endCall(): Closes modal and resets controls                                 │
+    │ toggleMic(): Mutes/unmutes microphone (visual toggle only)                  │
+    │ toggleCam(): Enables/disables camera (visual toggle only)                   │
+    │ Note: This is a simulated interface - real WebRTC would be needed           │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 18: NOTIFICATION FUNCTIONS (Lines 1555-1591)                        │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ updateNotificationCount(): Updates badge with unread count                  │
+    │ showNotifications(): Opens notification panel                               │
+    │ hideNotifications(): Closes notification panel                               │
+    │ readNotification(): Marks notification as read                              │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────────┐
+    │ SECTION 19: UTILITY FUNCTIONS (Lines 1593-1603)                             │
+    ├─────────────────────────────────────────────────────────────────────────────┤
+    │ saveData(): Persists data object to localStorage                            │
+    │ DOMContentLoaded: Checks for saved session and auto-logs in user            │
+    └─────────────────────────────────────────────────────────────────────────────┘
+
+    ═══════════════════════════════════════════════════════════════════════════════
+    KEY DATA STRUCTURES
+    ═══════════════════════════════════════════════════════════════════════════════
+
+    USER OBJECT:
+    {
+        id: number,              // Unique identifier
+        name: string,            // Full name
+        email: string,           // Email address (login)
+        password: string,        // Password (stored plainly - demo only)
+        role: 'admin' | 'doctor' | 'patient',
+        specialty?: string,      // For doctors only
+        patients?: number[],     // For doctors - list of patient IDs
+        doctorId?: number,       // For patients - assigned doctor ID
+        phone?: string,          // For patients
+        dob?: string             // For patients - date of birth
+    }
+
+    MEDICAL RECORD OBJECT:
+    {
+        id: number,
+        patientId: number,
+        doctorId: number,
+        date: string,            // ISO date format
+        diagnosis: string,
+        notes: string,
+        vitals: {
+            bp: string,          // Blood pressure "120/80"
+            heartRate: number,   // BPM
+            temp: number         // Fahrenheit
+        }
+    }
+
+    MESSAGE OBJECT:
+    {
+        id: number,
+        from: number,           // Sender user ID
+        to: number,             // Recipient user ID
+        text: string,
+        time: string,           // Formatted date/time
+        read: boolean
+    }
+
+    VOICE NOTE OBJECT:
+    {
+        id: number,
+        from: number,
+        to: number,
+        duration: number,       // Seconds
+        time: string,
+        audioUrl: string        // Placeholder for demo
+    }
+
+    NOTIFICATION OBJECT:
+    {
+        id: number,
+        userId: number,         // Recipient
+        message: string,
+        time: string,
+        read: boolean
+    }
+
+    ═══════════════════════════════════════════════════════════════════════════════
+    DEMO CREDENTIALS
+    ═══════════════════════════════════════════════════════════════════════════════
+    Admin:     admin@hospital.com    / admin123
+    Doctor:    doctor@hospital.com   / doctor123
+    Patient:   patient@test.com      / patient123
+
+    ═══════════════════════════════════════════════════════════════════════════════
+    TECHNICAL NOTES
+    ═══════════════════════════════════════════════════════════════════════════════
+    • All data persists in localStorage ( survives page refresh )
+    • Passwords stored plainly - NOT production-ready
+    • Video call is simulated - real implementation needs WebRTC
+    • Voice recording uses MediaRecorder API
+    • Tailwind CSS for responsive design
+    • Font Awesome for icons
+    • Single-page application architecture
+
+    ═══════════════════════════════════════════════════════════════════════════════
+    END OF DOCUMENTATION
+    ═══════════════════════════════════════════════════════════════════════════════
+    -->
+
+</body>
+</html>
+</body>
+</html>
